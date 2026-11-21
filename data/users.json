@@ -1,0 +1,81 @@
+[
+  {
+    "id": "u_admin",
+    "username": "admin",
+    "password": "123",
+    "name": "مشرف المنصة العام",
+    "role": "admin",
+    "avatar": "🛡️"
+  },
+  {
+    "id": "u_teacher_1",
+    "username": "t_ahmed",
+    "password": "123",
+    "name": "أ. أحمد محمود (فيزياء)",
+    "role": "teacher",
+    "avatar": "👨‍🏫"
+  },
+  {
+    "id": "u_teacher_2",
+    "username": "t_sara",
+    "password": "123",
+    "name": "أ. سارة إبراهيم (رياضيات)",
+    "role": "teacher",
+    "avatar": "👩‍🏫"
+  },
+  {
+    "id": "u_student_1",
+    "username": "omar",
+    "password": "123",
+    "name": "عمر الشجاع",
+    "role": "student",
+    "avatar": "🦁",
+    "globalScore": 31,
+    "matchesPlayed": 8,
+    "firstPlaces": 4
+  },
+  {
+    "id": "u_student_2",
+    "username": "nour",
+    "password": "123",
+    "name": "نور الهدى",
+    "role": "student",
+    "avatar": "⚡",
+    "globalScore": 19,
+    "matchesPlayed": 6,
+    "firstPlaces": 2
+  },
+  {
+    "id": "u_1795297349555",
+    "username": "hany",
+    "password": "123",
+    "name": "hany",
+    "role": "student",
+    "avatar": "⚡",
+    "globalScore": 10,
+    "matchesPlayed": 2,
+    "firstPlaces": 2
+  },
+  {
+    "id": "u_1795297378883",
+    "username": "melad",
+    "password": "123",
+    "name": "melad",
+    "role": "student",
+    "avatar": "⚡",
+    "globalScore": 6,
+    "matchesPlayed": 2,
+    "firstPlaces": 0
+  },
+  {
+    "id": "u_1795297399247",
+    "username": "sadak",
+    "password": "123",
+    "name": "sadak",
+    "role": "student",
+    "avatar": "⚡",
+    "globalScore": 6,
+    "matchesPlayed": 2,
+    "firstPlaces": 0
+  }
+]

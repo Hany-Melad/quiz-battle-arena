@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساحة التحدي التعليمي - Quiz Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="glowing-orb orb-1"></div>
+  <div class="glowing-orb orb-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-logo" onclick="app.showScreen('screen-home')">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <h1>ساحة التحدي التعليمي</h1>
+          <span class="logo-sub">المنافسة اللحظية 5v5 وتصنيف الطلاب والمعلمين</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-btn active" onclick="app.showScreen('screen-home')">🎮 الساحة</button>
+        <button class="nav-btn" onclick="app.openStudentsLeaderboard()">🏆 ترتيب الطلاب</button>
+        <button class="nav-btn" onclick="app.openTeachersLeaderboard()">🎖️ لوحة شرف المعلمين</button>
+        <button class="nav-btn teacher-only hidden" id="nav-teacher-dash" onclick="app.showScreen('screen-teacher')">👨‍🏫 لوحة المعلم</button>
+        <button class="nav-btn admin-only hidden" id="nav-admin-dash" onclick="app.showScreen('screen-admin')">🛡️ لوحة المشرف</button>
+      </nav>
+
+      <!-- User Profile & Sound -->
+      <div class="header-actions">
+        <div id="user-badge" class="user-profile-badge" onclick="app.toggleAuthModal(true)">
+          <span class="user-avatar" id="header-user-avatar">👤</span>
+          <div class="user-info-text">
+            <span class="user-name" id="header-user-name">تسجيل الدخول</span>
+            <span class="user-sub" id="header-user-sub">اضغط هنا</span>
+          </div>
+        </div>
+        <button id="btn-sound-toggle" class="btn-icon" title="كتم/تشغيل الصوت">🔊</button>
+        <button id="btn-logout" class="btn-icon hidden" title="تسجيل الخروج" onclick="app.logout()">🚪</button>
+      </div>
+    </header>
+
+    <!-- MAIN SCREENS CONTAINER -->
+    <main id="main-content">
+
+      <!-- SCREEN 1: Home Banner -->
+      <section id="screen-home" class="screen active">
+        <div class="hero-banner">
+          <div class="badge-tag">🔥 تحديات مباشرة لحظية بين 5 طلاب في 4 أسئلة</div>
+          <h2 class="hero-title">ادخل الساحة وتنافس على المركز الأول!</h2>
+          <p class="hero-desc">
+            اختر مرحلتك ومادتك وادخل غرفة الانتظار. عند اكتمال 5 طلاب، ينطلق التحدي في 4 أسئلة معتمدة.
+            <br>
+            <strong>الفوز بالدرجات أولاً، وإذا تساوت الدرجات فالفائز هو الأسرع بالمللي ثانية!</strong>
+            <br>
+            <span style="color: var(--color-gold);">⭐ المركز الأول يحصل على 5 نقاط تضاف لرصيده العام، والمركز الثاني 4، والثالث 3، والرابع 2، والخامس 1 نقطة.</span>
+          </p>
+
+          <div class="mode-cards">
+            <div class="mode-card student-card" onclick="app.startStudentFlow()">
+              <div class="mode-icon">🎮</div>
+              <h3>دخول الساحة كمتسابق</h3>
+              <p>تحدى 4 منافسين في مادتك واجمع نقاط المراكز لتتصدر لوحة شرف المنصة</p>
+              <button class="btn btn-primary">انضم للتحدي الآن 🚀</button>
+            </div>
+
+            <div class="mode-card teacher-card" onclick="app.openTeacherOrLogin()">
+              <div class="mode-icon">📚</div>
+              <h3>منطقة المعلمين والمشرفين</h3>
+              <p>شارك بأسئلتك المبتكرة، واجمع تقييمات الطلاب وتصدر لوحة شرف المعلمين</p>
+              <button class="btn btn-secondary">دخول المعلمين والمشرفين 👨‍🏫</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Student Setup (Choose Stage & Subject from Taxonomy) -->
+      <section id="screen-student-setup" class="screen">
+        <div class="glass-card setup-card">
+          <h2 class="section-title">تجهيز التحدي ⚔️</h2>
+          
+          <div class="student-profile-summary">
+            <div class="student-avatar-big" id="setup-avatar-display">⚡</div>
+            <div>
+              <h3 id="setup-name-display">اسم المتسابق</h3>
+              <span class="user-score-badge" id="setup-score-display">⭐ الرصيد العام: 0 نقطة</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>المرحلة الدراسية المعتمدة:</label>
+              <select id="select-grade" onchange="app.handleGradeChange()">
+                <option value="">-- اختر المرحلة --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>المادة الدراسية:</label>
+              <select id="select-subject">
+                <option value="">-- اختر المرحلة أولاً --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="info-alert">
+            💡 كل جولة تتكون من <strong>4 أسئلة مختارة عشوائياً</strong> من الأسئلة المعتمدة، وسيكتب اسم المعلم صانع السؤال تقديراً لمجهوده!
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">رجوع</button>
+            <button class="btn btn-primary btn-large" onclick="app.joinLobby()">دخول غرفة الانتظار (Lobby) 🏁</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Lobby (5 Slots with Global Score Badges) -->
+      <section id="screen-lobby" class="screen">
+        <div class="glass-card lobby-card">
+          <div class="lobby-header">
+            <div>
+              <span class="tag-badge" id="lobby-room-id">غرفة #...</span>
+              <h2 id="lobby-title">غرفة انتظار التحدي</h2>
+              <span class="lobby-meta" id="lobby-meta">المرحلة: ... | المادة: ...</span>
+            </div>
+            <div class="lobby-counter">
+              <span class="counter-num" id="lobby-count">1</span>
+              <span class="counter-max">/ 5 لاعبين</span>
+            </div>
+          </div>
+
+          <div class="lobby-status-bar">
+            <div class="progress-track">
+              <div class="progress-fill" id="lobby-progress-bar" style="width: 20%;"></div>
+            </div>
+            <p class="status-msg" id="lobby-status-text">بانتظار انضمام بقية المتسابقين لبدء المعركة تلقائياً...</p>
+          </div>
+
+          <!-- 5 Player Slots with Global Points -->
+          <div class="player-slots-grid" id="player-slots-container">
+            <!-- 5 slots injected via JS -->
+          </div>
+
+          <div class="lobby-controls">
+            <button class="btn btn-danger" onclick="app.leaveLobby()">مغادرة الغرفة</button>
+            <button class="btn btn-warning" id="btn-force-start" onclick="app.forceStartMatch()" title="زر للتجربة السريعة إذا أردت البدء فوراً بدون انتظار بقية الـ 5">
+              ⚡ بدء التحدي فوراً (زر تجريبي للمعاينة)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY: Countdown (5..4..3..2..1) -->
+      <div id="countdown-overlay" class="countdown-overlay hidden">
+        <div class="countdown-box">
+          <div class="countdown-label">اكتمل الفريق! انطلاق التحدي في:</div>
+          <div class="countdown-number" id="countdown-number">5</div>
+          <div class="countdown-sub">4 أسئلة حاسمة.. استعدوا للإجابة بأقصى سرعة!</div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Active Battle Arena -->
+      <section id="screen-arena" class="screen">
+        <div class="arena-header glass-card">
+          <div class="arena-info">
+            <span class="q-badge" id="q-counter">سؤال 1 من 4</span>
+            <div class="live-status-players" id="arena-players-badges"></div>
+          </div>
+
+          <div class="timer-container">
+            <div class="timer-bar-wrap">
+              <div class="timer-bar" id="question-timer-bar"></div>
+            </div>
+            <div class="timer-text" id="question-timer-text">15s</div>
+          </div>
+        </div>
+
+        <!-- Question Box with Teacher Attribution -->
+        <div class="glass-card question-box">
+          <div class="q-icon">❓</div>
+          <h2 id="question-text" class="question-text">جاري تحميل السؤال...</h2>
+          <div class="teacher-credit-tag" id="teacher-credit-tag">
+            👨‍🏫 إعداد الأستاذ: <strong id="question-teacher-name">...</strong>
+          </div>
+        </div>
+
+        <!-- 4 Options -->
+        <div class="options-grid" id="options-grid">
+          <button class="option-card opt-0" onclick="app.submitAnswer(0)">
+            <span class="opt-key">أ</span>
+            <span class="opt-text" id="opt-text-0">الخيار الأول</span>
+          </button>
+          <button class="option-card opt-1" onclick="app.submitAnswer(1)">
+            <span class="opt-key">ب</span>
+            <span class="opt-text" id="opt-text-1">الخيار الثاني</span>
+          </button>
+          <button class="option-card opt-2" onclick="app.submitAnswer(2)">
+            <span class="opt-key">ج</span>
+            <span class="opt-text" id="opt-text-2">الخيار الثالث</span>
+          </button>
+          <button class="option-card opt-3" onclick="app.submitAnswer(3)">
+            <span class="opt-key">د</span>
+            <span class="opt-text" id="opt-text-3">الخيار الرابع</span>
+          </button>
+        </div>
+
+        <!-- Round Result Banner -->
+        <div id="round-banner" class="round-banner hidden">
+          <div class="round-banner-content" id="round-banner-content">
+            <span class="banner-icon">🎯</span>
+            <div>
+              <h3 id="round-banner-title">إجابة صحيحة!</h3>
+              <p id="round-banner-desc">+1250 نقطة</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Victory Podium & Final Rankings + Question Review & Ratings -->
+      <section id="screen-gameover" class="screen">
+        <div class="glass-card victory-card">
+          <div class="victory-header">
+            <span class="trophy-badge">🏆 انتهت الجولة الحاسمة!</span>
+            <h2>لوحة شرف الأبطال والترتيب النهائي</h2>
+            <p class="rule-hint">💡 تم توزيع نقاط الترتيب العام التراكمي: الأول +5 نقاط ⭐، الثاني +4، الثالث +3، الرابع +2، الخامس +1.</p>
+          </div>
+
+          <!-- Podium -->
+          <div class="podium-container" id="podium-container"></div>
+
+          <!-- Standings Table with Reverse Points Added -->
+          <div class="standings-table-wrap">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>المتسابق</th>
+                  <th>درجات الجولة</th>
+                  <th>زمن الإجابة (فرق السرعة)</th>
+                  <th>النقاط المضافة للرصيد العام</th>
+                  <th>الرصيد العام الجديد</th>
+                </tr>
+              </thead>
+              <tbody id="final-leaderboard-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Section: Review Questions & Students Rating Difficulty -->
+          <div class="question-review-section">
+            <div class="review-header">
+              <h3>📝 مراجعة أسئلة الجولة وتقييم الطلاب</h3>
+              <p>صوت على مستوى صعوبة كل سؤال لمساعدة المنصة في تصنيف الأسئلة بدقة حسب رأي الأغلبية، أو أبلغ عن أي خطأ:</p>
+            </div>
+
+            <div class="review-questions-list" id="review-questions-list">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary btn-large" onclick="app.playAgain()">تحدي جديد 🎮</button>
+            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">الرئيسية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Students Global Leaderboard -->
+      <section id="screen-students-leaderboard" class="screen">
+        <div class="glass-card">
+          <div class="screen-top-bar">
+            <div>
+              <h2>🏆 لوحة شرف وتصنيف الطلاب العام</h2>
+              <p>الترتيب العام على مستوى المنصة ككل مبني على نقاط المراكز المحققة في جميع الجولات ⭐</p>
+            </div>
+            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">عودة للساحة</button>
+          </div>
+
+          <div class="standings-table-wrap">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>الطالب</th>
+                  <th>الرصيد العام التراكمي ⭐</th>
+                  <th>الجولات الملعوبة</th>
+                  <th>مرات الفوز بالمركز الأول 🥇</th>
+                </tr>
+              </thead>
+              <tbody id="global-students-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Teachers Hall of Fame -->
+      <section id="screen-teachers-leaderboard" class="screen">
+        <div class="glass-card">
+          <div class="screen-top-bar">
+            <div>
+              <h2>🎖️ لوحة شرف المعلمين المتميزين</h2>
+              <p>إحصائيات مساهمات المعلمين وتصنيف أسئلتهم (سهلة / متوسطة / صعبة) وفق تقييمات الطلاب ورأي الأغلبية 👨‍🏫</p>
+            </div>
+            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">عودة للساحة</button>
+          </div>
+
+          <div class="standings-table-wrap">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>المعلم</th>
+                  <th>إجمالي الأسئلة المعتمدة</th>
+                  <th>أسئلة سهلة 🟢 (تقييم 1)</th>
+                  <th>أسئلة متوسطة 🟡 (تقييم 2)</th>
+                  <th>أسئلة صعبة 🔥 (تقييم 3)</th>
+                  <th>قيد التقييم ⚪</th>
+                </tr>
+              </thead>
+              <tbody id="teachers-hall-of-fame-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Teacher Dashboard -->
+      <section id="screen-teacher" class="screen">
+        <div class="glass-card teacher-card-full">
+          <div class="teacher-header">
+            <div>
+              <h2>لوحة تحكم المعلم وإضافة الأسئلة 👨‍🏫</h2>
+              <p>اختر المرحلة والمادة من القوائم المعتمدة لإضافة أسئلة جديدة. تخضع الأسئلة لمراجعة مشرف المنصة لضمان الجودة.</p>
+            </div>
+            <button class="btn btn-primary" onclick="app.toggleAddQuestionModal(true)">+ إضافة سؤال جديد</button>
+          </div>
+
+          <div class="questions-table-wrap">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>المرحلة</th>
+                  <th>المادة</th>
+                  <th>نص السؤال</th>
+                  <th>الإجابة الصحيحة</th>
+                  <th>حالة الاعتماد</th>
+                  <th>تصنيف الطلاب</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-my-questions-body"></tbody>
+            </table>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">الرجوع للساحة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Admin / Supervisor Dashboard -->
+      <section id="screen-admin" class="screen">
+        <div class="glass-card">
+          <div class="screen-top-bar">
+            <div>
+              <h2>🛡️ لوحة تحكم مشرف المنصة (مراجعة واعتماد الأسئلة)</h2>
+              <p>مراجعة الأسئلة المقدمة من المعلمين للموافقة عليها أو رفضها، ومتابعة البلاغات من الطلاب لضمان جودة المحتوى.</p>
+            </div>
+            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">الرئيسية</button>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="btn btn-primary" id="btn-admin-pending" onclick="app.loadAdminQuestions('PENDING')">أسئلة قيد الانتظار (جديدة) ⏳</button>
+            <button class="btn btn-ghost" id="btn-admin-approved" onclick="app.loadAdminQuestions('APPROVED')">الأسئلة المعتمدة ✅</button>
+            <button class="btn btn-ghost" id="btn-admin-reported" onclick="app.loadAdminQuestions('REPORTED')">أسئلة تم الإبلاغ عنها ⚠️</button>
+          </div>
+
+          <div class="questions-table-wrap" style="margin-top: 1.5rem;">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>المعلم</th>
+                  <th>المرحلة والمادة</th>
+                  <th>نص السؤال والخيارات</th>
+                  <th>الإجابة</th>
+                  <th>الحالة / البلاغات</th>
+                  <th>قرار المشرف</th>
+                </tr>
+              </thead>
+              <tbody id="admin-questions-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MODAL: Authentication (Login / Register) -->
+    <div id="modal-auth" class="modal-overlay hidden">
+      <div class="glass-card modal-box auth-box">
+        <div class="modal-header">
+          <h3 id="auth-modal-title">تسجيل الدخول إلى المنصة ⚡</h3>
+          <button class="btn-close" onclick="app.toggleAuthModal(false)">✕</button>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="tab-login" onclick="app.switchAuthMode('login')">تسجيل دخول</button>
+          <button class="auth-tab-btn" id="tab-register" onclick="app.switchAuthMode('register')">إنشاء حساب جديد</button>
+        </div>
+
+        <form id="form-auth" onsubmit="app.handleAuthSubmit(event)">
+          <div id="register-fields" class="hidden">
+            <div class="form-group">
+              <label>الاسم الكامل أو اللقب:</label>
+              <input type="text" id="auth-name" placeholder="مثال: عمر البطل أو أ. محمود حسن">
+            </div>
+
+            <div class="form-group">
+              <label>نوع الحساب:</label>
+              <select id="auth-role" onchange="app.handleRoleChangeInAuth()">
+                <option value="student">طالب متسابق 🎮</option>
+                <option value="teacher">معلم صانع أسئلة 👨‍🏫</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>اختر صورتك الرمزية:</label>
+              <div class="avatar-picker" id="auth-avatar-picker">
+                <span class="avatar-option selected" data-avatar="⚡">⚡</span>
+                <span class="avatar-option" data-avatar="🦁">🦁</span>
+                <span class="avatar-option" data-avatar="🚀">🚀</span>
+                <span class="avatar-option" data-avatar="🧠">🧠</span>
+                <span class="avatar-option" data-avatar="🎯">🎯</span>
+                <span class="avatar-option" data-avatar="👨‍🏫">👨‍🏫</span>
+                <span class="avatar-option" data-avatar="👩‍🏫">👩‍🏫</span>
+                <span class="avatar-option" data-avatar="👑">👑</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>اسم المستخدم (Username):</label>
+            <input type="text" id="auth-username" required placeholder="اسم بالإنجليزية (مثال: ahmed123)">
+          </div>
+
+          <div class="form-group">
+            <label>كلمة المرور:</label>
+            <input type="password" id="auth-password" required placeholder="••••••••">
+          </div>
+
+          <div class="demo-hints">
+            <small>💡 <strong>حسابات تجريبية سريعة:</strong></small>
+            <small>• المشرف: <code>admin</code> / <code>123</code></small>
+            <small>• معلم 1: <code>t_ahmed</code> / <code>123</code> | معلم 2: <code>t_sara</code> / <code>123</code></small>
+            <small>• طالب 1: <code>omar</code> / <code>123</code> | طالب 2: <code>nour</code> / <code>123</code></small>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary btn-large" id="btn-auth-submit" style="width: 100%;">دخول 🚀</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: Teacher Add Question (With Standard Taxonomy Dropdowns) -->
+    <div id="modal-add-question" class="modal-overlay hidden">
+      <div class="glass-card modal-box">
+        <div class="modal-header">
+          <h3>إضافة سؤال جديد للتحدي 📝</h3>
+          <button class="btn-close" onclick="app.toggleAddQuestionModal(false)">✕</button>
+        </div>
+
+        <form id="form-add-question" onsubmit="app.handleCreateQuestion(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>المرحلة الدراسية (محددة مسبقاً):</label>
+              <select id="new-q-grade" onchange="app.handleTeacherGradeChange()" required>
+                <option value="">-- اختر المرحلة --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المادة الدراسية (محددة مسبقاً):</label>
+              <select id="new-q-subject" required>
+                <option value="">-- اختر المرحلة أولاً --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>نص السؤال:</label>
+            <textarea id="new-q-text" rows="3" placeholder="اكتب نص السؤال التعليمي هنا بدقة..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>الخيار (أ):</label>
+              <input type="text" id="new-q-opt-0" required>
+            </div>
+            <div class="form-group">
+              <label>الخيار (ب):</label>
+              <input type="text" id="new-q-opt-1" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>الخيار (ج):</label>
+              <input type="text" id="new-q-opt-2" required>
+            </div>
+            <div class="form-group">
+              <label>الخيار (د):</label>
+              <input type="text" id="new-q-opt-3" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>الإجابة الصحيحة هي:</label>
+              <select id="new-q-correct" required>
+                <option value="0">الخيار (أ)</option>
+                <option value="1">الخيار (ب)</option>
+                <option value="2">الخيار (ج)</option>
+                <option value="3">الخيار (د)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>مهلة السؤال (بالثواني):</label>
+              <input type="number" id="new-q-timelimit" value="15" min="5" max="60" required>
+            </div>
+          </div>
+
+          <div class="info-alert" style="margin-top: 1rem;">
+            📌 سيظهر اسمك (<span id="modal-teacher-name-preview" style="font-weight: 800; color: var(--color-cyan);">المعلم</span>) أسفل السؤال عند طرحه للطلاب، وسيرسل السؤال للمشرف للموافقة والاعتماد.
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" onclick="app.toggleAddQuestionModal(false)">إلغاء</button>
+            <button type="submit" class="btn btn-primary">إرسال السؤال للمشرف للاعتماد 🚀</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

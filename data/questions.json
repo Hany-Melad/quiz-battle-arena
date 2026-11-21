@@ -1,0 +1,277 @@
+[
+  {
+    "id": "q6",
+    "grade": "المرحلة الثانوية",
+    "subject": "الرياضيات",
+    "question": "إذا كان 2^x = 32 ، فما هي قيمة x ؟",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_2",
+    "teacherName": "أ. سارة إبراهيم",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_1795297349555",
+        "rating": 1
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 1
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 1
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 3
+      }
+    ],
+    "calculatedDifficulty": "EASY",
+    "reportCount": 0
+  },
+  {
+    "id": "q8",
+    "grade": "المرحلة الثانوية",
+    "subject": "الرياضيات",
+    "question": "ما هو مجموع قياسات الزوايا الداخلية للمثلث في الهندسة المستوية؟",
+    "options": [
+      "90 درجة",
+      "180 درجة",
+      "270 درجة",
+      "360 درجة"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_2",
+    "teacherName": "أ. سارة إبراهيم",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_1795297349555",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 1
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 2
+      }
+    ],
+    "calculatedDifficulty": "MEDIUM",
+    "reportCount": 0
+  },
+  {
+    "id": "q9",
+    "grade": "المرحلة الثانوية",
+    "subject": "الرياضيات",
+    "question": "تكامل دالة (2x) بالنسبة لـ x هو:",
+    "options": [
+      "x^2 + C",
+      "2x^2 + C",
+      "x + C",
+      "2 + C"
+    ],
+    "correctIndex": 0,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_2",
+    "teacherName": "أ. سارة إبراهيم",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_1795297349555",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 2
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 1
+      }
+    ],
+    "calculatedDifficulty": "MEDIUM",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1795297611698",
+    "grade": "المرحلة الثانوية",
+    "subject": "الجغرافيا",
+    "question": "البنية",
+    "options": [
+      "HTML",
+      "CSS",
+      "JAVA",
+      "python"
+    ],
+    "correctIndex": 0,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_1",
+    "teacherName": "أ. أحمد محمود (فيزياء)",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_student_2",
+        "rating": 1
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297349555",
+        "rating": 3
+      }
+    ],
+    "calculatedDifficulty": "HARD",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1795297704885",
+    "grade": "المرحلة الثانوية",
+    "subject": "الجغرافيا",
+    "question": "الشكل",
+    "options": [
+      "HTML",
+      "CSS",
+      "JAVA",
+      "python"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_1",
+    "teacherName": "أ. أحمد محمود (فيزياء)",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_student_2",
+        "rating": 1
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297349555",
+        "rating": 2
+      }
+    ],
+    "calculatedDifficulty": "MEDIUM",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1795297737539",
+    "grade": "المرحلة الثانوية",
+    "subject": "الجغرافيا",
+    "question": "الطبقات كام",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_1",
+    "teacherName": "أ. أحمد محمود (فيزياء)",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_student_2",
+        "rating": 1
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297349555",
+        "rating": 1
+      }
+    ],
+    "calculatedDifficulty": "MEDIUM",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1795297788584",
+    "grade": "المرحلة الثانوية",
+    "subject": "الجغرافيا",
+    "question": "البرتوكول مومن",
+    "options": [
+      "http",
+      "https",
+      "tls",
+      "plc"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 15,
+    "teacherId": "u_teacher_1",
+    "teacherName": "أ. أحمد محمود (فيزياء)",
+    "status": "APPROVED",
+    "ratings": [
+      {
+        "studentId": "u_student_2",
+        "rating": 1
+      },
+      {
+        "studentId": "u_student_1",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297399247",
+        "rating": 3
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 2
+      },
+      {
+        "studentId": "u_1795297349555",
+        "rating": 2
+      }
+    ],
+    "calculatedDifficulty": "MEDIUM",
+    "reportCount": 0
+  }
+]
