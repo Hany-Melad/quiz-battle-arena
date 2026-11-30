@@ -275,21 +275,601 @@
     "reportCount": 0
   },
   {
-    "id": "q_1796077152932",
-    "grade": "??????? ????????",
-    "subject": "????????",
-    "question": "???? ?????? ??? ????????? ??????: ?? ?? ??? ???????? ???????????",
+    "id": "q_1796078095597",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "موقع يعرض محتوى محفوظًا دون اتصال؛ أي استنتاج صحيح؟",
     "options": [
-      "R",
-      "V",
-      "I",
-      "P"
+      "أصبح مستقلًا عن الشبكة",
+      "يدعم محتوى محدودًا دون اتصال",
+      "أصبح مماثلًا للصحيفة",
+      "يضمن تحديث المحتوى تلقائيًا"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094918",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "موقع يسمح بالتعليقات، لكن استخدامه الأساسي للقراءة؛ يوصف بأنه:",
+    "options": [
+      "ثنائي الاتجاه دائمًا",
+      "أحادي الاتجاه فقط",
+      "أحادي أساسًا والتفاعل ممكن",
+      "متعدد الاتجاهات بالضرورة"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095540",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي إجراء يعالج قيد ضرورة فتح الموقع للوصول إلى محتواه؟",
+    "options": [
+      "زيادة صفحات الموقع",
+      "إضافة إشعارات",
+      "تحسين جودة الصور",
+      "إتاحة التثبيت"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094903",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "تفاوت سرعة تحميل الموقع يرتبط أساسًا بـ:",
+    "options": [
+      "الجهاز وبيئة الشبكة",
+      "عدد التعليقات",
+      "اتجاه الاتصال",
+      "نوع الجمهور"
     ],
     "correctIndex": 0,
-    "timeLimit": 15,
-    "teacherId": "u_teacher_1",
-    "teacherName": "?. ???? ?????",
-    "status": "PENDING",
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095256",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي وسيط يجمع الصورة والصوت ويصل إلى جمهور كبير في وقت واحد؟",
+    "options": [
+      "الراديو",
+      "الصحيفة",
+      "الموقع",
+      "التلفزيون"
+    ],
+    "correctIndex": 3,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095065",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "الاستماع أثناء التنقل لا يعتمد على طبيعة الراديو وحدها، بل يتأثر أيضًا بـ:",
+    "options": [
+      "سرعة تحديث المحتوى",
+      "التغطية ووسيلة الاستقبال",
+      "عدد المستخدمين",
+      "إمكانية التثبيت"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095198",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "ما الخاصية التي تميز الصحيفة عن الموقع الإلكتروني؟",
+    "options": [
+      "عرض النصوص والصور",
+      "الاتصال أحادي الاتجاه",
+      "بقاؤها مطبوعة دون إنترنت",
+      "إمكانية تنظيم المعلومات"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094969",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي وسيط يجمع النص والصور والصوت والفيديو مع إمكانية التحديث؟",
+    "options": [
+      "الموقع الإلكتروني",
+      "التلفزيون",
+      "الصحيفة",
+      "الراديو"
+    ],
+    "correctIndex": 0,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095186",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "مؤسسة تريد إرسال تفاصيل إلى عملاء محددين؛ الأنسب:",
+    "options": [
+      "التلفزيون",
+      "وسائل التواصل",
+      "البريد الإلكتروني",
+      "الصحيفة"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094843",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "الهدف هو نشر معلومة ليعيد المستخدمون تداولها طوعًا؛ الأنسب:",
+    "options": [
+      "الراديو",
+      "وسائل التواصل الاجتماعي",
+      "البريد الإلكتروني",
+      "الموقع الإلكتروني"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095363",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي اختيار يناسب نشر فيديو لجمهور كبير في وقت واحد؟",
+    "options": [
+      "البريد الإلكتروني",
+      "الموقع الإلكتروني",
+      "الرسائل المباشرة",
+      "التلفزيون"
+    ],
+    "correctIndex": 3,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095298",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "محتوى مرجعي طويل، يُنظم في أقسام ويُراجع لاحقًا؛ الأنسب:",
+    "options": [
+      "الموقع الإلكتروني",
+      "الإعلان التلفزيوني",
+      "الراديو",
+      "الرسائل المباشرة"
+    ],
+    "correctIndex": 0,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095573",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي عبارة تخلط بين طبيعة الوسيلة وإمكانية استخدامها؟",
+    "options": [
+      "التلفزيون غالبًا أحادي الاتجاه",
+      "الموقع أحادي أساسًا",
+      "كل موقع ثنائي الاتجاه بالضرورة",
+      "التواصل الاجتماعي يسمح بالمشاركة"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094935",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "موقع يحتوي على فيديو وتعليقات؛ ما الاستنتاج الأدق؟",
+    "options": [
+      "كل زواره يشاركون",
+      "محتواه متنوع والتفاعل ممكن",
+      "اتصاله ثنائي دائمًا",
+      "لا يحتاج إلى شبكة"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095276",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي خاصية لا تعني وصول المعلومات للمستخدم تلقائيًا؟",
+    "options": [
+      "التحديث في أي وقت",
+      "الجمع بين الوسائط",
+      "تنظيم المحتوى في صفحات",
+      "التفاعل عبر النماذج"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095118",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "ما الاستثناء الذي يخفف قيد حاجة المواقع إلى الاتصال بالشبكة؟",
+    "options": [
+      "تشغيل جميع الوظائف دون إنترنت",
+      "توفير محتوى أو وظائف محدودة",
+      "تحويل الموقع إلى صحيفة",
+      "تحديث جميع الصفحات محليًا"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095637",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي وسيط يعتمد على الصوت في نقل المعلومات وفق جدول الدرس؟",
+    "options": [
+      "التلفزيون",
+      "الصحيفة",
+      "الراديو",
+      "الموقع"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095330",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي زوج يطابق الوسيلة والمعلومات المنقولة؟",
+    "options": [
+      "الراديو: نص وصور",
+      "الصحيفة: صوت وفيديو",
+      "التلفزيون: فيديو وصوت",
+      "الموقع: صوت فقط"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095470",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "حملة تبدأ بإعلان تلفزيوني يحيل إلى موقع، ثم تشجع مشاركة المحتوى؛ ما الفكرة؟",
+    "options": [
+      "استبدال الوسائط",
+      "دمج الوسائط وتوزيع الأدوار",
+      "توحيد اتجاه الاتصال",
+      "إلغاء الوسائط التقليدية"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095301",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي وسيلة تناسب عرض مواصفات منتج تفصيلية يمكن الرجوع إليها في أي وقت؟",
+    "options": [
+      "التلفزيون",
+      "الراديو",
+      "الموقع الإلكتروني",
+      "الإعلان الشفهي"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095437",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي عاملين يوجهان اختيار الوسيلة الإعلامية؟",
+    "options": [
+      "الرسالة والجمهور",
+      "الجهاز والبرنامج",
+      "السرعة والحجم",
+      "الصفحات والتصميم"
+    ],
+    "correctIndex": 0,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095629",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "لماذا لا توجد وسيلة إعلامية هي الأفضل لكل الأغراض؟",
+    "options": [
+      "لأن الوسائط متطابقة",
+      "لأن لكل وسيلة قوة وقيدًا",
+      "لأن المواقع لا تتفاعل",
+      "لأن التلفزيون لا ينتشر"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095095",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "جمهور لا يمتلك اتصالًا منزليًا بالإنترنت؛ ما المعيار الأهم للاختيار؟",
+    "options": [
+      "كثافة محتوى الموقع",
+      "سرعة تحديث الموقع",
+      "وصول الوسيلة للجمهور فعليًا",
+      "عدد صفحات الموقع"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095382",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي عبارة تصف وصول التلفزيون بدقة دون تعميم؟",
+    "options": [
+      "يصل إلى الجميع حتمًا",
+      "يصل لجمهور كبير في آن واحد",
+      "يسمح برد كل مشاهد",
+      "يتطلب فتح صفحة إلكترونية"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094685",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي عبارة تصف الموقع الإلكتروني دون تعميم خاطئ؟",
+    "options": [
+      "جميع وظائفه تعمل دون شبكة",
+      "لا يمكن تثبيت تطبيقات الويب",
+      "يحتاج غالبًا إلى اتصال مع استثناءات",
+      "يرسل محتواه تلقائيًا دائمًا"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094763",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي خاصية مشتركة بين الموقع ووسائل التواصل الاجتماعي؟",
+    "options": [
+      "البقاء مطبوعًا",
+      "الاعتماد على الصوت",
+      "عرض أنواع متعددة من المحتوى",
+      "الاتصال أحادي الاتجاه حتمًا"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095214",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي قيد يتعلق بطريقة وصول المستخدم للمحتوى وليس بتقنية العرض؟",
+    "options": [
+      "تفاوت سرعة التحميل",
+      "الحاجة إلى فتح الموقع غالبًا",
+      "اختلاف أنواع الأجهزة",
+      "الحاجة إلى اتصال مناسب"
+    ],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078094833",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "أي عبارة تميز بين الموقع ووسائل التواصل الاجتماعي بدقة؟",
+    "options": [
+      "الموقع لا يدعم التفاعل",
+      "التواصل الاجتماعي لا يعرض الفيديو",
+      "الموقع أحادي أساسًا والتواصل يشجع المشاركة",
+      "كلاهما يعمل دون إنترنت"
+    ],
+    "correctIndex": 2,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095620",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "مستشفى يريد نشر مواعيد جديدة بسرعة، ثم استقبال أسئلة المرضى؛ أي اختيار يحقق الغرضين؟",
+    "options": [
+      "صحيفة وراديو",
+      "تلفزيون وصحيفة",
+      "موقع دون أدوات تفاعل",
+      "تلفزيون وموقع بنماذج"
+    ],
+    "correctIndex": 3,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
+    "ratings": [],
+    "calculatedDifficulty": "UNRATED",
+    "reportCount": 0
+  },
+  {
+    "id": "q_1796078095394",
+    "grade": "المرحلة الثانوية",
+    "subject": "تكنولوجيا المعلومات والاتصالات",
+    "question": "حملة تستهدف الانتشار الواسع ثم تقديم التفاصيل ثم تشجيع المشاركة؛ ما الترتيب الأنسب؟",
+    "options": [
+      "تلفزيون ← موقع ← تواصل اجتماعي",
+      "موقع ← راديو ← صحيفة",
+      "بريد ← صحيفة ← تلفزيون",
+      "تواصل اجتماعي ← راديو ← صحيفة"
+    ],
+    "correctIndex": 0,
+    "timeLimit": 25,
+    "teacherId": "u_admin",
+    "teacherName": "مشرف المنصة العام",
+    "status": "APPROVED",
     "ratings": [],
     "calculatedDifficulty": "UNRATED",
     "reportCount": 0

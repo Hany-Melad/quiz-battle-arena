@@ -63,10 +63,33 @@ app.get('/api/server-info', (req, res) => {
   res.json({ ips, port: PORT });
 });
 
-// REST: Taxonomy (Fixed Grades and Subjects)
+// REST: Taxonomy — merges fixed taxonomy + any new grades/subjects found in questions bank
 app.get('/api/taxonomy', (req, res) => {
   const taxonomy = readJSON(TAXONOMY_FILE, { grades: [] });
-  res.json(taxonomy);
+  const questions = readJSON(QUESTIONS_FILE, []);
+
+  // Build a merged map starting from taxonomy
+  const gradeMap = {};
+  taxonomy.grades.forEach(g => {
+    gradeMap[g.name] = new Set(g.subjects);
+  });
+
+  // Add any grades/subjects from APPROVED questions not in taxonomy
+  questions
+    .filter(q => q.status === 'APPROVED' && q.grade && q.subject)
+    .forEach(q => {
+      if (!gradeMap[q.grade]) {
+        gradeMap[q.grade] = new Set();
+      }
+      gradeMap[q.grade].add(q.subject);
+    });
+
+  const mergedGrades = Object.keys(gradeMap).map(gradeName => ({
+    name: gradeName,
+    subjects: [...gradeMap[gradeName]]
+  }));
+
+  res.json({ grades: mergedGrades });
 });
 
 // REST: Authentication
