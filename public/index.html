@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/qrcode.min.js"></script>
+  <script src="/js/xlsx.full.min.js"></script>
   <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
@@ -340,7 +341,11 @@
               <h2>لوحة تحكم المعلم وإضافة الأسئلة 👨‍🏫</h2>
               <p>اختر المرحلة والمادة من القوائم المعتمدة لإضافة أسئلة جديدة. تخضع الأسئلة لمراجعة مشرف المنصة لضمان الجودة.</p>
             </div>
-            <button class="btn btn-primary" onclick="app.toggleAddQuestionModal(true)">+ إضافة سؤال جديد</button>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <button class="btn btn-secondary" onclick="app.downloadExcelTemplate()">📥 تحميل نموذج Excel</button>
+              <button class="btn btn-primary" onclick="app.toggleExcelImportModal(true)">📊 استيراد من Excel</button>
+              <button class="btn btn-ghost" onclick="app.toggleAddQuestionModal(true)">+ سؤال يدوي</button>
+            </div>
           </div>
 
           <div class="questions-table-wrap">
@@ -374,8 +379,10 @@
               <h2>🛡️ لوحة تحكم مشرف المنصة (مراجعة واعتماد الأسئلة)</h2>
               <p>مراجعة الأسئلة المقدمة من المعلمين للموافقة عليها أو رفضها، ومتابعة البلاغات من الطلاب لضمان جودة المحتوى.</p>
             </div>
-            <div style="display: flex; gap: 0.75rem;">
-              <button class="btn btn-warning" onclick="app.openCenterProjector()">📡 شاشة السنتر والـ QR Code ⛶</button>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <button class="btn btn-secondary" onclick="app.downloadExcelTemplate()">📥 نموذج Excel</button>
+              <button class="btn btn-primary" onclick="app.toggleExcelImportModal(true)">📊 استيراد أسئلة</button>
+              <button class="btn btn-warning" onclick="app.openCenterProjector()">📡 شاشة السنتر ⛶</button>
               <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">الرئيسية</button>
             </div>
           </div>
@@ -615,6 +622,71 @@
             <button type="submit" class="btn btn-primary">إرسال السؤال للمشرف للاعتماد 🚀</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- MODAL: Bulk Upload from Excel / CSV -->
+    <div id="modal-excel-import" class="modal-overlay hidden">
+      <div class="glass-card modal-box" style="max-width: 780px;">
+        <div class="modal-header">
+          <h3>📊 استيراد أسئلة دفعة واحدة من ملف Excel / CSV</h3>
+          <button class="btn-close" onclick="app.toggleExcelImportModal(false)">✕</button>
+        </div>
+
+        <div class="excel-import-steps">
+          <!-- Step 1: Template -->
+          <div class="excel-step-card">
+            <span class="step-badge">الخطوة 1</span>
+            <div>
+              <h4 style="color: #fff; margin-bottom: 0.25rem;">تحميل قالب الإكسيل المنسق</h4>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">حمل النموذج المنسق لتعبئة أسئلتك داخله بالأعمدة الصحيحة (المرحلة، المادة، نص السؤال، الخيارات، الإجابة).</p>
+            </div>
+            <button class="btn btn-secondary" onclick="app.downloadExcelTemplate()">📥 تحميل النموذج (.xlsx)</button>
+          </div>
+
+          <!-- Step 2: File Picker -->
+          <div class="excel-step-card" style="margin-top: 1rem;">
+            <span class="step-badge">الخطوة 2</span>
+            <div style="flex: 1;">
+              <h4 style="color: #fff; margin-bottom: 0.25rem;">اختيار ملف الإكسيل من جهازك</h4>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">اختر ملف Excel (.xlsx أو .xls) أو CSV بعد تعبئة الأسئلة فيه:</p>
+              <input type="file" id="input-excel-file" accept=".xlsx, .xls, .csv" onchange="app.handleExcelFileSelected(event)" style="margin-top: 0.6rem; background: rgba(0,0,0,0.4); padding: 0.6rem;">
+            </div>
+          </div>
+
+          <!-- Preview Area -->
+          <div id="excel-preview-area" class="hidden" style="margin-top: 1.5rem;">
+            <div class="preview-header-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span id="excel-file-summary" style="font-weight: 800; color: var(--color-emerald); font-size: 1.05rem;"></span>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">(معاينة أول 3 أسئلة من الملف)</span>
+            </div>
+
+            <div class="standings-table-wrap" style="max-height: 220px; overflow-y: auto;">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th>المرحلة والمادة</th>
+                    <th>نص السؤال</th>
+                    <th>الخيارات الأربعة</th>
+                    <th>الإجابة الصحيحة</th>
+                  </tr>
+                </thead>
+                <tbody id="excel-preview-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="info-alert" style="margin-top: 1.25rem;">
+            💡 الأسئلة المرفوعة سيتم إضافتها لبنك الأسئلة باسمك (<span id="excel-teacher-name-preview" style="font-weight: 800; color: var(--color-cyan);">المعلم</span>).
+          </div>
+
+          <div class="modal-footer" style="margin-top: 1.5rem;">
+            <button type="button" class="btn btn-ghost" onclick="app.toggleExcelImportModal(false)">إلغاء</button>
+            <button type="button" class="btn btn-primary" id="btn-confirm-excel-import" onclick="app.submitExcelQuestions()" disabled>
+              💾 تأكيد وحفظ الأسئلة في بنك الأسئلة
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 

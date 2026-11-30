@@ -30,8 +30,8 @@
     "name": "عمر الشجاع",
     "role": "student",
     "avatar": "🦁",
-    "globalScore": 34,
-    "matchesPlayed": 9,
+    "globalScore": 36,
+    "matchesPlayed": 10,
     "firstPlaces": 4
   },
   {
@@ -41,8 +41,8 @@
     "name": "نور الهدى",
     "role": "student",
     "avatar": "⚡",
-    "globalScore": 20,
-    "matchesPlayed": 7,
+    "globalScore": 21,
+    "matchesPlayed": 8,
     "firstPlaces": 2
   },
   {
@@ -52,9 +52,9 @@
     "name": "hany",
     "role": "student",
     "avatar": "⚡",
-    "globalScore": 14,
-    "matchesPlayed": 3,
-    "firstPlaces": 2
+    "globalScore": 19,
+    "matchesPlayed": 4,
+    "firstPlaces": 3
   },
   {
     "id": "u_1795297378883",
@@ -63,8 +63,8 @@
     "name": "melad",
     "role": "student",
     "avatar": "⚡",
-    "globalScore": 11,
-    "matchesPlayed": 3,
+    "globalScore": 14,
+    "matchesPlayed": 4,
     "firstPlaces": 1
   },
   {
@@ -85,8 +85,8 @@
     "name": "shery",
     "role": "student",
     "avatar": "⚡",
-    "globalScore": 2,
-    "matchesPlayed": 1,
+    "globalScore": 6,
+    "matchesPlayed": 2,
     "firstPlaces": 0
   }
 ]

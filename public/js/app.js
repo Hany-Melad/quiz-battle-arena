@@ -1178,6 +1178,198 @@ const app = {
         document.exitFullscreen();
       }
     }
+  },
+
+  // EXCEL / CSV BULK IMPORT
+  parsedExcelQuestions: [],
+
+  downloadExcelTemplate() {
+    this.playSound('click');
+    if (typeof XLSX === 'undefined') {
+      alert('مكتبة الإكسيل جاري تحميلها، يرجى المحاولة بعد لحظات');
+      return;
+    }
+
+    const headers = ["المرحلة", "المادة", "نص السؤال", "الخيار أ", "الخيار ب", "الخيار ج", "الخيار د", "الإجابة الصحيحة", "الوقت بالثواني"];
+    const sampleRows = [
+      ["المرحلة الثانوية", "الفيزياء", "ما هي وحدة قياس القوة في النظام الدولي؟", "الجول", "النيوتن", "الباسكال", "الواط", "ب", 15],
+      ["المرحلة الثانوية", "الرياضيات", "ما هي قيمة 3 أس 3؟", "9", "18", "27", "81", "ج", 15],
+      ["المرحلة الإعدادية", "العلوم", "العضو المسؤول عن ضخ الدم في جسم الإنسان؟", "الرئة", "الكبد", "القلب", "المعدة", "ج", 15]
+    ];
+
+    const data = [headers, ...sampleRows];
+    const ws = XLSX.utils.aoa_to_sheet(data);
+
+    ws['!cols'] = [
+      { wch: 18 }, { wch: 14 }, { wch: 40 },
+      { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 },
+      { wch: 16 }, { wch: 14 }
+    ];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "الأسئلة");
+    XLSX.writeFile(wb, "نموذج_أسئلة_تحدي_المعرفة.xlsx");
+  },
+
+  toggleExcelImportModal(show) {
+    if (!this.currentUser || (this.currentUser.role !== 'teacher' && this.currentUser.role !== 'admin')) {
+      alert('يجب تسجيل الدخول كمعلم أو مشرف لاستيراد الأسئلة.');
+      return;
+    }
+
+    const modal = document.getElementById('modal-excel-import');
+    if (show) {
+      document.getElementById('excel-teacher-name-preview').textContent = this.currentUser.name;
+      document.getElementById('input-excel-file').value = '';
+      document.getElementById('excel-preview-area').classList.add('hidden');
+      const btnConfirm = document.getElementById('btn-confirm-excel-import');
+      btnConfirm.disabled = true;
+      btnConfirm.textContent = '💾 تأكيد وحفظ الأسئلة في بنك الأسئلة';
+      this.parsedExcelQuestions = [];
+      modal.classList.remove('hidden');
+    } else {
+      modal.classList.add('hidden');
+    }
+    this.playSound('click');
+  },
+
+  handleExcelFileSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (typeof XLSX === 'undefined') {
+      alert('مكتبة الإكسيل غير محملة');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        const jsonRows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+
+        if (!jsonRows || jsonRows.length === 0) {
+          alert('الملف فارغ أو لا يحتوي على بيانات صالحة');
+          return;
+        }
+
+        const parsed = [];
+        jsonRows.forEach(row => {
+          const normalized = {};
+          for (const key of Object.keys(row)) {
+            normalized[key.trim().toLowerCase()] = String(row[key]).trim();
+          }
+
+          const grade = normalized['المرحلة'] || normalized['المرحلة الدراسية'] || normalized['grade'] || '';
+          const subject = normalized['المادة'] || normalized['المادة الدراسية'] || normalized['subject'] || '';
+          const question = normalized['نص السؤال'] || normalized['السؤال'] || normalized['question'] || '';
+
+          const optA = normalized['الخيار أ'] || normalized['خيار أ'] || normalized['خيار 1'] || normalized['أ'] || normalized['opta'] || '';
+          const optB = normalized['الخيار ب'] || normalized['خيار ب'] || normalized['خيار 2'] || normalized['ب'] || normalized['optb'] || '';
+          const optC = normalized['الخيار ج'] || normalized['خيار ج'] || normalized['خيار 3'] || normalized['ج'] || normalized['optc'] || '';
+          const optD = normalized['الخيار د'] || normalized['خيار د'] || normalized['خيار 4'] || normalized['د'] || normalized['optd'] || '';
+
+          let correctRaw = normalized['الإجابة الصحيحة'] || normalized['الاجابة الصحيحة'] || normalized['الإجابة'] || normalized['correct'] || '';
+          let correctIndex = 0;
+
+          if (correctRaw === 'ب' || correctRaw === '2' || correctRaw === 'b') correctIndex = 1;
+          else if (correctRaw === 'ج' || correctRaw === '3' || correctRaw === 'c') correctIndex = 2;
+          else if (correctRaw === 'د' || correctRaw === '4' || correctRaw === 'd') correctIndex = 3;
+          else if (correctRaw === optB && optB) correctIndex = 1;
+          else if (correctRaw === optC && optC) correctIndex = 2;
+          else if (correctRaw === optD && optD) correctIndex = 3;
+
+          const timeLimit = parseInt(normalized['الوقت بالثواني'] || normalized['الوقت'] || normalized['timelimit'] || '15', 10) || 15;
+
+          if (question && optA && optB && grade && subject) {
+            parsed.push({
+              grade,
+              subject,
+              question,
+              options: [optA, optB, optC || '-', optD || '-'],
+              correctIndex,
+              timeLimit
+            });
+          }
+        });
+
+        if (parsed.length === 0) {
+          alert('تعذر قراءة الأسئلة! يرجى التأكد من مطابقة عناوين الأعمدة للنموذج المحمل.');
+          return;
+        }
+
+        this.parsedExcelQuestions = parsed;
+
+        document.getElementById('excel-preview-area').classList.remove('hidden');
+        document.getElementById('excel-file-summary').textContent = `✅ تم استخراج ${parsed.length} سؤال بنجاح من الملف!`;
+
+        const tbody = document.getElementById('excel-preview-tbody');
+        tbody.innerHTML = parsed.slice(0, 3).map((q, idx) => `
+          <tr>
+            <td><strong>${q.grade}</strong><br><small style="color: var(--color-cyan);">${q.subject}</small></td>
+            <td>${q.question}</td>
+            <td><small>أ: ${q.options[0]} | ب: ${q.options[1]} | ج: ${q.options[2]} | د: ${q.options[3]}</small></td>
+            <td><strong style="color: var(--color-emerald);">${['أ', 'ب', 'ج', 'د'][q.correctIndex]} (${q.options[q.correctIndex]})</strong></td>
+          </tr>
+        `).join('');
+
+        const btnConfirm = document.getElementById('btn-confirm-excel-import');
+        btnConfirm.disabled = false;
+        btnConfirm.textContent = `💾 تأكيد وحفظ ${parsed.length} سؤال في بنك الأسئلة`;
+        this.playSound('correct');
+
+      } catch (err) {
+        console.error('Error reading excel file:', err);
+        alert('حدث خطأ أثناء قراءة ملف الإكسيل. تأكد من سلامة صيغة الملف.');
+      }
+    };
+
+    reader.readAsArrayBuffer(file);
+  },
+
+  async submitExcelQuestions() {
+    if (!this.parsedExcelQuestions || this.parsedExcelQuestions.length === 0) return;
+    this.playSound('click');
+
+    const btnConfirm = document.getElementById('btn-confirm-excel-import');
+    btnConfirm.disabled = true;
+    btnConfirm.textContent = 'جاري الحفظ... ⏳';
+
+    try {
+      const res = await fetch('/api/questions/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          questions: this.parsedExcelQuestions,
+          teacherId: this.currentUser.id,
+          teacherName: this.currentUser.name,
+          role: this.currentUser.role
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        this.playSound('fanfare');
+        alert(`🎉 مبروك! تم استيراد وحفظ ${data.count} سؤال بنجاح في بنك الأسئلة!`);
+        this.toggleExcelImportModal(false);
+
+        if (this.currentUser.role === 'teacher') {
+          this.loadTeacherMyQuestions();
+        } else if (this.currentUser.role === 'admin') {
+          this.loadAdminQuestions(this.adminFilter);
+        }
+      } else {
+        alert(data.error || 'حدث خطأ أثناء حفظ الأسئلة');
+        btnConfirm.disabled = false;
+      }
+    } catch (err) {
+      console.error(err);
+      alert('تعذر الاتصال بالسيرفر لحفظ الأسئلة');
+      btnConfirm.disabled = false;
+    }
   }
 };
 

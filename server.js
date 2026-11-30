@@ -159,6 +159,43 @@ app.post('/api/questions', (req, res) => {
   res.status(201).json({ success: true, question: newQuestion });
 });
 
+// Bulk upload questions from Excel / CSV
+app.post('/api/questions/bulk', (req, res) => {
+  const { questions: newQuestions, teacherId, teacherName, role } = req.body;
+  if (!Array.isArray(newQuestions) || newQuestions.length === 0) {
+    return res.status(400).json({ error: 'لم يتم العثور على أي أسئلة صالحة للرفع' });
+  }
+
+  const questions = readJSON(QUESTIONS_FILE, []);
+  const defaultStatus = (role === 'admin') ? 'APPROVED' : 'PENDING';
+  let addedCount = 0;
+
+  newQuestions.forEach((q, idx) => {
+    if (q.question && q.options && q.options.length === 4 && q.grade && q.subject && q.correctIndex !== undefined) {
+      const newQuestion = {
+        id: 'q_' + (Date.now() + idx + Math.floor(Math.random() * 1000)),
+        grade: q.grade,
+        subject: q.subject,
+        question: q.question,
+        options: q.options,
+        correctIndex: parseInt(q.correctIndex, 10),
+        timeLimit: parseInt(q.timeLimit || 15, 10),
+        teacherId: teacherId || 'unknown_teacher',
+        teacherName: teacherName || 'معلم معتمد',
+        status: defaultStatus,
+        ratings: [],
+        calculatedDifficulty: 'UNRATED',
+        reportCount: 0
+      };
+      questions.push(newQuestion);
+      addedCount++;
+    }
+  });
+
+  writeJSON(QUESTIONS_FILE, questions);
+  res.status(201).json({ success: true, count: addedCount });
+});
+
 // Admin approves or rejects a question
 app.put('/api/questions/:id/status', (req, res) => {
   const { status } = req.body; // 'APPROVED' or 'REJECTED'
