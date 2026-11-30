@@ -582,9 +582,9 @@ const app = {
     if (!this.currentRoom) return;
 
     container.innerHTML = this.currentRoom.players.map(p => `
-      <div class="player-mini-badge" id="badge-${p.socketId}">
-        <span>${p.avatar}</span>
-        <span>${p.name.substring(0, 8)}</span>
+      <div class="player-mini-badge" id="badge-${p.socketId}" title="${p.name}">
+        <span class="player-mini-avatar">${p.avatar}</span>
+        <span class="player-mini-name">${p.name.substring(0, 7)}</span>
         <span class="badge-status">⏳</span>
       </div>
     `).join('');
@@ -1118,7 +1118,7 @@ const app = {
       }
       if (customWrap) customWrap.classList.remove('hidden');
       const inputVal = document.getElementById('input-custom-url').value.trim();
-      targetUrl = inputVal || 'https://my-quiz-battle.loca.lt';
+      targetUrl = inputVal || 'https://civilization-binding-memory-cayman.trycloudflare.com';
     }
 
     this.activeProjectorUrl = targetUrl;

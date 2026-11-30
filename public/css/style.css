@@ -729,6 +729,7 @@ input:focus, select:focus, textarea:focus {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
+  gap: 0.75rem;
 }
 
 .q-badge {
@@ -738,11 +739,16 @@ input:focus, select:focus, textarea:focus {
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .live-status-players {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .player-mini-badge {
@@ -754,11 +760,25 @@ input:focus, select:focus, textarea:focus {
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
   border: 1px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.player-mini-name {
+  max-width: 65px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-mini-avatar {
+  font-size: 1rem;
 }
 
 .player-mini-badge.answered {
   border-color: var(--color-emerald);
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
 }
 
 .timer-container {
@@ -1436,4 +1456,261 @@ input:focus, select:focus, textarea:focus {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(1.3); }
 }
+
+/* =========================================================
+   MOBILE RESPONSIVE ENHANCEMENTS (Fix Overflows & Mobile UI)
+   ========================================================= */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.85rem 0.65rem;
+  }
+
+  .app-header {
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1rem;
+    gap: 0.6rem;
+  }
+
+  .brand-logo h1 {
+    font-size: 1.1rem;
+  }
+
+  .brand-logo .logo-icon {
+    font-size: 1.7rem;
+  }
+
+  .nav-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-btn {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .glass-card {
+    padding: 1.25rem 0.95rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-title {
+    font-size: 1.65rem;
+  }
+
+  .hero-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .mode-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .mode-card {
+    padding: 1.5rem 1rem;
+  }
+
+  /* ARENA: FIXED NAMES OVERFLOW ON MOBILE */
+  .arena-header {
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .arena-info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .arena-info .q-badge {
+    align-self: center;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.85rem;
+  }
+
+  .live-status-players {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.25rem !important;
+    width: 100% !important;
+    justify-content: stretch;
+  }
+
+  .player-mini-badge {
+    padding: 0.3rem 0.2rem;
+    font-size: 0.72rem;
+    justify-content: center;
+    gap: 0.2rem;
+    min-width: 0;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .player-mini-avatar {
+    font-size: 0.95rem;
+  }
+
+  .player-mini-name {
+    max-width: 38px;
+    font-size: 0.68rem;
+    letter-spacing: -0.2px;
+  }
+
+  .badge-status {
+    font-size: 0.75rem;
+  }
+
+  .question-box {
+    padding: 1.5rem 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .question-text {
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .q-icon {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .teacher-credit-tag {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.65rem;
+    margin-top: 0.75rem;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .option-card {
+    padding: 0.85rem 1rem;
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .option-card:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .opt-key {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+    margin-left: 0.75rem;
+  }
+
+  .opt-text {
+    font-size: 1.05rem;
+  }
+
+  /* LOBBY: 2 COLUMNS ON MOBILE */
+  .player-slots-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.65rem;
+  }
+
+  .slot-card {
+    min-height: 140px;
+    padding: 0.85rem 0.5rem;
+  }
+
+  .slot-avatar {
+    font-size: 2.2rem;
+  }
+
+  .slot-name {
+    font-size: 0.88rem;
+  }
+
+  /* PODIUM: RESIZED FOR MOBILE */
+  .podium-container {
+    gap: 0.4rem;
+    margin: 1.5rem 0;
+    min-height: 190px;
+  }
+
+  .podium-place {
+    max-width: 105px;
+  }
+
+  .podium-avatar {
+    font-size: 2.2rem;
+  }
+
+  .podium-name {
+    font-size: 0.85rem;
+  }
+
+  .podium-score {
+    font-size: 0.75rem;
+  }
+
+  .pillar-1 { height: 125px; }
+  .pillar-2 { height: 95px; }
+  .pillar-3 { height: 75px; }
+  .pillar-rank { font-size: 1.3rem; }
+
+  /* TABLES ON MOBILE */
+  .standings-table th, .standings-table td {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* REVIEW QUESTIONS ON MOBILE */
+  .review-rating-bar {
+    gap: 0.4rem;
+  }
+
+  .rating-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  /* PROJECTOR QR ON MOBILE */
+  .projector-card {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .qr-presentation-card {
+    padding: 0.85rem;
+  }
+
+  .projector-hero-text h3 {
+    font-size: 1.35rem;
+  }
+
+  .active-url-text {
+    font-size: 0.95rem;
+    word-break: break-all;
+  }
+}
+
+@media (max-width: 380px) {
+  .player-mini-name {
+    display: none; /* Show only avatar + checkmark on ultra-small screens like iPhone SE */
+  }
+
+  .player-mini-badge {
+    padding: 0.35rem 0.15rem;
+  }
+}
+
 

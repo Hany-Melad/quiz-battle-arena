@@ -181,11 +181,11 @@
         "rating": 3
       },
       {
-        "studentId": "u_1795297378883",
+        "studentId": "u_1795297349555",
         "rating": 2
       },
       {
-        "studentId": "u_1795297349555",
+        "studentId": "u_1795297378883",
         "rating": 2
       }
     ],
@@ -222,15 +222,15 @@
         "rating": 3
       },
       {
-        "studentId": "u_1795297378883",
-        "rating": 2
-      },
-      {
         "studentId": "u_1795297349555",
         "rating": 1
+      },
+      {
+        "studentId": "u_1795297378883",
+        "rating": 3
       }
     ],
-    "calculatedDifficulty": "MEDIUM",
+    "calculatedDifficulty": "HARD",
     "reportCount": 0
   },
   {
