@@ -139,6 +139,7 @@ const app = {
     const btnLogout = document.getElementById('btn-logout');
     const navTeacher = document.getElementById('nav-teacher-dash');
     const navAdmin = document.getElementById('nav-admin-dash');
+    const navCenterQr = document.getElementById('nav-center-qr');
 
     if (this.currentUser) {
       avatarEl.textContent = this.currentUser.avatar || '👤';
@@ -148,14 +149,17 @@ const app = {
         subEl.textContent = `⭐ ${this.currentUser.globalScore || 0} نقطة`;
         navTeacher.classList.add('hidden');
         navAdmin.classList.add('hidden');
+        if (navCenterQr) navCenterQr.classList.add('hidden');
       } else if (this.currentUser.role === 'teacher') {
         subEl.textContent = 'معلم صانع أسئلة 👨‍🏫';
         navTeacher.classList.remove('hidden');
         navAdmin.classList.add('hidden');
+        if (navCenterQr) navCenterQr.classList.add('hidden');
       } else if (this.currentUser.role === 'admin') {
         subEl.textContent = 'مشرف المنصة 🛡️';
         navTeacher.classList.remove('hidden');
         navAdmin.classList.remove('hidden');
+        if (navCenterQr) navCenterQr.classList.remove('hidden');
       }
 
       btnLogout.classList.remove('hidden');
@@ -166,6 +170,7 @@ const app = {
       btnLogout.classList.add('hidden');
       navTeacher.classList.add('hidden');
       navAdmin.classList.add('hidden');
+      if (navCenterQr) navCenterQr.classList.add('hidden');
     }
   },
 
@@ -1039,6 +1044,139 @@ const app = {
       }
     } catch (e) {
       console.error(e);
+    }
+  },
+
+  // Center Projector & QR Code (Admin Only)
+  serverNetworkInfo: null,
+  projectorMode: 'wifi',
+  qrCodeInstance: null,
+  activeProjectorUrl: '',
+
+  async openCenterProjector() {
+    if (!this.currentUser || this.currentUser.role !== 'admin') {
+      alert('عذراً! شاشة البروجيكتور والـ QR Code ميزة خاصة بمشرف المنصة فقط.');
+      return;
+    }
+
+    this.showScreen('screen-center-projector');
+
+    try {
+      const res = await fetch('/api/server-info');
+      this.serverNetworkInfo = await res.json();
+    } catch (e) {
+      console.warn('Could not load server-info', e);
+    }
+
+    this.setProjectorMode(this.projectorMode);
+  },
+
+  setProjectorMode(mode) {
+    this.projectorMode = mode;
+    document.querySelectorAll('.selector-buttons .btn').forEach(b => {
+      b.classList.remove('active', 'btn-secondary');
+      b.classList.add('btn-ghost');
+    });
+
+    const customWrap = document.getElementById('custom-url-input-wrap');
+    if (customWrap) customWrap.classList.add('hidden');
+
+    let targetUrl = window.location.origin;
+
+    if (mode === 'wifi') {
+      const btnWifi = document.getElementById('btn-mode-wifi');
+      if (btnWifi) {
+        btnWifi.classList.add('active', 'btn-secondary');
+        btnWifi.classList.remove('btn-ghost');
+      }
+
+      let ip = '192.168.1.191';
+      const port = (this.serverNetworkInfo && this.serverNetworkInfo.port) || 3000;
+      if (this.serverNetworkInfo && this.serverNetworkInfo.ips && this.serverNetworkInfo.ips.length > 0) {
+        const wifiIface = this.serverNetworkInfo.ips.find(i => 
+          i.name.toLowerCase().includes('wi-fi') || 
+          i.name.toLowerCase().includes('wireless') ||
+          i.name.toLowerCase().includes('wlan')
+        );
+        ip = wifiIface ? wifiIface.address : this.serverNetworkInfo.ips[0].address;
+      }
+      targetUrl = `http://${ip}:${port}`;
+
+    } else if (mode === 'current') {
+      const btnCurrent = document.getElementById('btn-mode-current');
+      if (btnCurrent) {
+        btnCurrent.classList.add('active', 'btn-secondary');
+        btnCurrent.classList.remove('btn-ghost');
+      }
+      targetUrl = window.location.origin;
+
+    } else if (mode === 'custom') {
+      const btnCustom = document.getElementById('btn-mode-custom');
+      if (btnCustom) {
+        btnCustom.classList.add('active', 'btn-secondary');
+        btnCustom.classList.remove('btn-ghost');
+      }
+      if (customWrap) customWrap.classList.remove('hidden');
+      const inputVal = document.getElementById('input-custom-url').value.trim();
+      targetUrl = inputVal || 'https://my-quiz-battle.loca.lt';
+    }
+
+    this.activeProjectorUrl = targetUrl;
+    this.renderProjectorQr(targetUrl);
+  },
+
+  updateCustomQr() {
+    const val = document.getElementById('input-custom-url').value.trim();
+    if (val) {
+      this.activeProjectorUrl = val;
+      this.renderProjectorQr(val);
+    }
+  },
+
+  renderProjectorQr(url) {
+    const urlTextEl = document.getElementById('projector-active-url');
+    if (urlTextEl) urlTextEl.textContent = url;
+
+    const qrContainer = document.getElementById('qrcode-canvas');
+    if (!qrContainer) return;
+
+    qrContainer.innerHTML = '';
+    try {
+      if (typeof QRCode !== 'undefined') {
+        this.qrCodeInstance = new QRCode(qrContainer, {
+          text: url,
+          width: 250,
+          height: 250,
+          colorDark: "#0b0f19",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(url)}" alt="QR Code">`;
+      }
+    } catch (e) {
+      qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(url)}" alt="QR Code">`;
+    }
+  },
+
+  copyProjectorUrl() {
+    if (!this.activeProjectorUrl) return;
+    navigator.clipboard.writeText(this.activeProjectorUrl).then(() => {
+      alert('تم نسخ الرابط بنجاح! 📋\n' + this.activeProjectorUrl);
+    }).catch(() => {
+      prompt('انسخ الرابط يدوياً:', this.activeProjectorUrl);
+    });
+  },
+
+  toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.warn(`Error attempting fullscreen: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
     }
   }
 };

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/qrcode.min.js"></script>
   <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
         <button class="nav-btn" onclick="app.openTeachersLeaderboard()">🎖️ لوحة شرف المعلمين</button>
         <button class="nav-btn teacher-only hidden" id="nav-teacher-dash" onclick="app.showScreen('screen-teacher')">👨‍🏫 لوحة المعلم</button>
         <button class="nav-btn admin-only hidden" id="nav-admin-dash" onclick="app.showScreen('screen-admin')">🛡️ لوحة المشرف</button>
+        <button class="nav-btn admin-only hidden" id="nav-center-qr" onclick="app.openCenterProjector()">📡 شاشة السنتر والـ QR</button>
       </nav>
 
       <!-- User Profile & Sound -->
@@ -372,7 +374,10 @@
               <h2>🛡️ لوحة تحكم مشرف المنصة (مراجعة واعتماد الأسئلة)</h2>
               <p>مراجعة الأسئلة المقدمة من المعلمين للموافقة عليها أو رفضها، ومتابعة البلاغات من الطلاب لضمان جودة المحتوى.</p>
             </div>
-            <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">الرئيسية</button>
+            <div style="display: flex; gap: 0.75rem;">
+              <button class="btn btn-warning" onclick="app.openCenterProjector()">📡 شاشة السنتر والـ QR Code ⛶</button>
+              <button class="btn btn-ghost" onclick="app.showScreen('screen-home')">الرئيسية</button>
+            </div>
           </div>
 
           <div class="admin-tabs">
@@ -396,6 +401,72 @@
               <tbody id="admin-questions-body"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 10: Admin-Only Center Projector Screen (شاشة البروجيكتور والـ QR Code) -->
+      <section id="screen-center-projector" class="screen">
+        <div class="glass-card projector-card">
+          <div class="projector-top-bar">
+            <div>
+              <span class="tag-badge">🛡️ ميزة حصرية لمشرف المنصة فقط</span>
+              <h2>📡 شاشة عرض البروجيكتور للسنتر والـ QR Code</h2>
+              <p>اعرض هذه الشاشة على البروجيكتور أو الشاشة الكبيرة ليمسح الطلاب الكود ويدخلوا الساحة فوراً</p>
+            </div>
+            <div class="projector-actions">
+              <button class="btn btn-primary" onclick="app.toggleFullscreen()">ملء الشاشة بالكامل ⛶</button>
+              <button class="btn btn-ghost" onclick="app.showScreen('screen-admin')">الرجوع للوحة المشرف ✕</button>
+            </div>
+          </div>
+
+          <!-- Connection Source Selector (Admin choice) -->
+          <div class="connection-selector-box">
+            <span class="selector-label">🔗 اختر نوع الرابط المعروض للطلاب:</span>
+            <div class="selector-buttons">
+              <button class="btn btn-secondary active" id="btn-mode-wifi" onclick="app.setProjectorMode('wifi')">
+                📶 واي فاي السنتر الداخلي (بدون إنترنت خارجي)
+              </button>
+              <button class="btn btn-ghost" id="btn-mode-current" onclick="app.setProjectorMode('current')">
+                🌐 رابط المتصفح الحالي
+              </button>
+              <button class="btn btn-ghost" id="btn-mode-custom" onclick="app.setProjectorMode('custom')">
+                ✏️ رابط إنترنت مخصص (Tunnel / عام)
+              </button>
+            </div>
+
+            <div id="custom-url-input-wrap" class="hidden" style="margin-top: 0.75rem;">
+              <input type="text" id="input-custom-url" placeholder="أدخل الرابط العام هنا (مثال: https://xyz.loca.lt)" oninput="app.updateCustomQr()">
+            </div>
+          </div>
+
+          <!-- The Main Presentation View for Students -->
+          <div class="projector-stage">
+            <div class="projector-hero-text">
+              <h3>📱 افتح كاميرا هاتفك وامسح الكود للدخول للتحدي!</h3>
+              <p>سيفتح الموقع على هاتفك مباشرة، اختر اسمك وادخل اللوبي فوراً</p>
+            </div>
+
+            <!-- Big Crisp QR Code Card -->
+            <div class="qr-presentation-card">
+              <div id="qrcode-canvas" class="qrcode-wrapper"></div>
+            </div>
+
+            <!-- Big Direct URL display -->
+            <div class="direct-url-box">
+              <span class="url-hint">أو اكتب هذا الرابط مباشرة في متصفحك:</span>
+              <div class="url-pill">
+                <span id="projector-active-url" class="active-url-text">http://...</span>
+                <button class="btn btn-ghost btn-copy" onclick="app.copyProjectorUrl()">نسخ الرابط 📋</button>
+              </div>
+            </div>
+
+            <!-- Live Status in Center -->
+            <div class="center-live-bar">
+              <span class="pulse-dot"></span>
+              <span>السيرفر متصل وجاهز في السنتر | عند اكتمال 5 طلاب في أي مادة ينطلق التحدي تلقائياً! ⚔️</span>
+            </div>
+          </div>
+
         </div>
       </section>
 

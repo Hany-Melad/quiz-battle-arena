@@ -4,6 +4,7 @@ const { Server } = require('socket.io');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { v4: uuidv4 } = require('uuid');
 
 const app = express();
@@ -47,6 +48,20 @@ function writeJSON(filePath, data) {
     return false;
   }
 }
+
+// REST: Server Network Info (For Center Admin QR Code)
+app.get('/api/server-info', (req, res) => {
+  const interfaces = os.networkInterfaces();
+  const ips = [];
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        ips.push({ name, address: iface.address });
+      }
+    }
+  }
+  res.json({ ips, port: PORT });
+});
 
 // REST: Taxonomy (Fixed Grades and Subjects)
 app.get('/api/taxonomy', (req, res) => {
